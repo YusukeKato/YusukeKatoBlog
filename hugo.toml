@@ -36,6 +36,7 @@ theme = 'PaperMod'
     inline = [['\(', '\)']]
 
 [params]
+  comments = true
   description = "YusukeKatoのブログです。ロボットやゲーム、技術記事など、備忘録的な記事をまとめていくのでよろしくお願いします。ペットの日記も始めました。"
   author = "Yusuke Kato"
   disableSpecial1stPost = true
