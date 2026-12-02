@@ -1,0 +1,32 @@
+<div class="post-share" data-url="{{ .Permalink }}" hidden>
+  <button type="button">記事のURLをコピー</button>
+  <button type="button" data-title="{{ .Title }}">SNS用にコピー</button>
+  <span role="status"></span>
+  <textarea hidden readonly rows="3" aria-label="コピーするテキスト"></textarea>
+</div>
+<script>
+  (() => {
+    const share = document.querySelector('.post-share');
+    const status = share.querySelector('[role="status"]');
+    const fallback = share.querySelector('textarea');
+    const url = share.dataset.url;
+    share.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', async () => {
+        const title = button.dataset.title;
+        const text = title ? [title, url, '#YusukeKatoBlog'].join('\n') : url;
+        try {
+          await navigator.clipboard.writeText(text);
+          fallback.hidden = true;
+          status.textContent = title ? 'SNS用のテキストをコピーしました' : 'URLをコピーしました';
+        } catch {
+          status.textContent = '選択されたテキストをコピーしてください';
+          fallback.value = text;
+          fallback.hidden = false;
+          fallback.focus();
+          fallback.select();
+        }
+      });
+    });
+    share.hidden = false;
+  })();
+</script>

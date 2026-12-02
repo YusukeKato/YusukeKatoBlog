@@ -314,6 +314,38 @@ button#theme-toggle:hover {
     margin-top: 12px;
 }
 
+.post-share {
+    margin-top: 12px;
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+.post-share button {
+    min-height: 44px;
+    padding: 4px 14px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.post-share:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.post-share textarea {
+    width: 100%;
+    padding: 6px;
+    color: var(--primary);
+    background: var(--code-bg);
+}
+
+.post-share button:hover {
+    background: var(--code-bg);
+}
+
 .post-tags a {
     padding: 4px 0;
     color: var(--accent);
